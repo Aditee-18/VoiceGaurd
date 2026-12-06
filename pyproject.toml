@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==75.6.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceguard"
+version = "0.1.0"
+description = "High-throughput safety and invariant verification framework for autonomous voice agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.11.7",
+    "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+]
+
+[project.scripts]
+voiceguard = "voiceguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voiceguard = ["policies.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
